@@ -1,6 +1,7 @@
 {
   "name": "where-and-when",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "type": "module",
   "description": "A TV game show made from your own photos",

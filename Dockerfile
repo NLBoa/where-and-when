@@ -33,6 +33,7 @@ FROM node:24-trixie-slim
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Where and When" \
       org.opencontainers.image.description="A TV game show made from your own Immich photos" \
+      org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0" \
       org.opencontainers.image.version="$VERSION"
 WORKDIR /app
 COPY --from=model /app/models models

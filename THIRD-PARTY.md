@@ -1,6 +1,6 @@
 # Third-party parts
 
-The MIT license covers the game's own code. These parts come from others and keep their own terms.
+The [PolyForm Noncommercial license](LICENSE) covers the game's own code and pictures. These parts come from others and keep their own terms.
 
 | Part | From | License |
 |---|---|---|

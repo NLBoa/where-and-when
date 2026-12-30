@@ -77,8 +77,12 @@ The full rules are in [How to play](docs/how-to-play.md).
 
 Found a bug or have an idea? Open an issue. [Contributing](CONTRIBUTING.md) says what to put in it, and how to run the code yourself.
 
+## The story behind it
+
+Where and When was inspired by my father, who loves to put up photos of our family from various times and ask us where and when each one was taken.
+
 ## Credits and license
 
-The code is free to use and change under the [MIT license](LICENSE). Town names and positions come from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Everything else that comes with the game is listed in [Third-party parts](THIRD-PARTY.md).
+The game is free to play, change and share, but not to sell. The [PolyForm Noncommercial license](LICENSE) has the exact terms. Town names and positions come from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Everything else that comes with the game is listed in [Third-party parts](THIRD-PARTY.md).
 
 Where and When is an independent project. It isn't made or endorsed by the Immich team.
