@@ -1,0 +1,25 @@
+# Where and When, next to your own Immich. Start or update it with:
+#   docker compose pull && docker compose up -d
+# Then open http://<this computer's network address>:4790
+name: where-and-when
+services:
+  where-and-when:
+    image: ghcr.io/nlboa/where-and-when:latest
+    container_name: where-and-when
+    restart: unless-stopped
+    ports:
+      - "4790:4790"
+    volumes:
+      - where-and-when:/data
+    # None of these is needed. docs/settings.md explains them.
+    # environment:
+    #   GAME_URL: http://192.168.1.20:4790
+    #   ALLOWED_HOSTS: photos.example.com
+    #   ALLOWED_VISITORS: 100.64.0.0/10
+    #   PUID: 1000
+    #   PGID: 1000
+
+# Your Immich connection, your choices about photos and the game's copies of them. Updates leave this alone.
+volumes:
+  where-and-when:
+    name: where-and-when

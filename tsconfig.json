@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "strict": true, "noEmit": true, "skipLibCheck": true, "jsx": "react-jsx",
+    "allowImportingTsExtensions": true, "verbatimModuleSyntax": true, "erasableSyntaxOnly": true,
+    "noUnusedLocals": true, "resolveJsonModule": true, "types": ["node", "vite/client"]
+  },
+  "include": ["server", "shared", "client/src", "tests", "scripts", "*.ts"]
+}

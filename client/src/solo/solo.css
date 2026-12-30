@@ -1,0 +1,10 @@
+/* What only the game for one adds to the setup pages: a quieter link, and links inside a note. */
+.solo-link {
+  font-size: 30px;
+  color: var(--ice);
+  text-align: center;
+  padding: 8px;
+}
+.host .say a {
+  color: var(--ice);
+}

@@ -1,0 +1,77 @@
+/* Colours, type and shapes. */
+@font-face {
+  font-family: VT323;
+  src: url(/fonts/VT323-Regular.ttf);
+  font-display: block;
+}
+:root {
+  --background: #0b1530;
+  --background-deep: #050a1a;
+  --ice: #8fd3f4;
+  --accent: #4fe3a1;
+  --on-accent: #06281a;
+  --close: #ffc857;
+  --lost: #ff8a8a;
+  --text: #eaf6ff;
+  --muted: #8aa9c0;
+  --line: #35506f;
+  --wood: #a56b3c;
+  --quiet: #22395a;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--background-deep);
+  color: var(--text);
+  font-family: VT323, monospace;
+  line-height: 1;
+  -webkit-font-smoothing: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+  border: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--ice);
+  outline-offset: 3px;
+}
+.green {
+  color: var(--accent);
+}
+.gold {
+  color: var(--close);
+}
+.red {
+  color: var(--lost);
+}
+.ice {
+  color: var(--ice);
+}
+.muted {
+  color: var(--muted);
+}
+.pixel {
+  image-rendering: pixelated;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

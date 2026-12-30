@@ -1,0 +1,31 @@
+/* A new photo, big in the middle, and its way into the frame. Reveal.tsx sets the places it moves between. */
+.reveal-photo {
+  position: absolute;
+  z-index: 1;
+  object-fit: contain;
+  background: var(--background-deep);
+  image-rendering: auto;
+  transition:
+    left 0.8s,
+    top 0.8s,
+    width 0.8s,
+    height 0.8s,
+    background 0.8s,
+    opacity 0.3s;
+}
+.reveal-photo.loading {
+  opacity: 0;
+}
+.reveal-count {
+  font-size: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-photo {
+    transition: opacity 0.3s;
+  }
+}
+.why-last {
+  font-size: 38px;
+  margin-top: 6px;
+  color: var(--close);
+}

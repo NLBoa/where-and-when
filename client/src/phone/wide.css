@@ -1,0 +1,311 @@
+/*
+ * The player's pages on a computer, or a tablet on its side: the whole window, never a phone-shaped strip in the middle.
+ * The same elements as on a phone, placed differently: the photo or the scene gets the left, everything else the right.
+ * Sizes are for a page at least 1120 x 780, and --z scales that to the window. Without --z they are real pixels.
+ */
+body:has(.phone) {
+  background: var(--background);
+}
+
+/* A tablet held upright, or a narrow window: the phone's page, as big as fits. */
+@supports (zoom: calc(100vw / 430px)) {
+  @media (min-width: 560px) and (max-width: 859px) and (min-height: 501px) {
+    :root {
+      --z: max(1, min(100vw / 430px, 100dvh / 800px));
+    }
+    .phone {
+      zoom: calc(var(--z));
+      min-height: calc(100dvh / (var(--z)));
+    }
+    .waiting,
+    .turn {
+      height: calc(100dvh / (var(--z)));
+    }
+    .offline .phone {
+      min-height: calc((100dvh - 40px) / (var(--z)));
+    }
+    .offline :is(.waiting, .turn) {
+      height: calc((100dvh - 40px) / (var(--z)));
+    }
+  }
+}
+
+@media (min-width: 860px) and (min-height: 501px) {
+  :root {
+    --z: 1;
+    --page: 100dvh;
+  }
+  @supports (zoom: calc(100vw / 430px)) {
+    :root {
+      --z: min(100vw / 1120px, 100dvh / 780px);
+      --page: calc(100dvh / (var(--z)));
+    }
+  }
+  :root:has(.offline) {
+    --page: calc((100dvh - 40px) / (var(--z)));
+  }
+
+  /* `.sheet` is a small window over the TV picture. Only looking at photos and faces needs all of it. */
+  .phone:not(.sheet > *),
+  .sheet > .phone:is(.check, .who) {
+    --side: 384px;
+    --edge: 28px;
+    --left: calc(100% - var(--side) - 3 * var(--edge));
+    zoom: calc(var(--z));
+    width: auto;
+    max-width: none;
+    min-height: var(--page);
+    margin: 0;
+    border: 0;
+    isolation: isolate;
+    padding: var(--edge) var(--edge) var(--edge) calc(100% - var(--side) - var(--edge));
+    justify-content: center;
+  }
+  .sheet > .phone:is(.check, .who) {
+    flex: 1;
+  }
+  .phone:not(.sheet > *) > .foot,
+  .check > .foot {
+    margin-top: 0;
+    position: static;
+  }
+
+  /* Pages with a photo: a frame in the photo's own shape, as big as fits. */
+  :is(.check, .turn, .waiting) > .wood {
+    --room: calc(var(--page) - 2 * var(--edge) - var(--under, 0px));
+    --wide: min(var(--left) - 24px, (var(--room) - 24px) * var(--shape, 1.5));
+    position: absolute;
+    inset: var(--edge) calc(var(--side) + 2 * var(--edge)) calc(var(--edge) + var(--under, 0px)) var(--edge);
+    margin: auto;
+    min-height: 0;
+    box-sizing: content-box;
+    width: var(--wide) !important;
+    height: auto !important;
+    aspect-ratio: var(--shape, 1.5);
+    align-self: center;
+  }
+  .phone > .wood .tag {
+    display: none;
+  }
+  .phone:is(.turn, .waiting:not(.over)) {
+    height: var(--page);
+  }
+  .phone.over {
+    height: auto;
+  }
+
+  /* The clock is over the boxes, right where the player is looking. */
+  .phone .clock {
+    margin: 0 -14px;
+    padding: 12px 14px;
+  }
+  .waiting:has(.enlarged) .clock {
+    padding: 18px 24px 8px;
+  }
+
+  /* Between turns the four boxes stand under the photo, as on the TV. */
+  .waiting:has(> .boxes) {
+    --under: 136px;
+  }
+  .waiting > .boxes {
+    position: absolute;
+    left: var(--edge);
+    bottom: var(--edge);
+    width: var(--left);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .waiting > .boxes .part {
+    height: 116px;
+    padding: 8px 12px;
+    font-size: 22px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+  }
+  .waiting > .boxes .part b {
+    grid-column: 1;
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .waiting > .boxes .part b.hint {
+    white-space: normal;
+    font-size: 24px;
+    line-height: 21px;
+  }
+  .waiting > .boxes .part i {
+    order: 1;
+    font-size: 22px;
+    line-height: 22px;
+    text-align: left;
+  }
+  .waiting > .boxes .part.solved::after {
+    top: 8px;
+    bottom: auto;
+  }
+  .waiting:not(.over) > .phone-art {
+    margin: 0;
+  }
+  /* The host's buttons get a row of their own over the cub. */
+  .waiting:not(.over) > .phone-art:has(.host-bar) {
+    height: 262px;
+    min-height: 180px;
+  }
+  .waiting:not(.over) > .phone-art:has(.host-bar) > .cub {
+    top: 206px !important;
+  }
+  .waiting:not(.over) .host-bar {
+    inset: 0 0 auto;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .waiting:not(.over) .host-bar button {
+    padding: 4px 9px;
+    font-size: 24px;
+  }
+  .waiting:not(.over) > .phone-art > .cub {
+    left: 50% !important;
+  }
+
+  /* Pages without a photo: the scene fills the window, with the player's cub big on the ice. */
+  .phone:has(> .phone-art):not(.waiting:not(.over)),
+  .phone.host {
+    --side: 460px;
+  }
+  .phone:not(.waiting:not(.over)) > .phone-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    background:
+      linear-gradient(
+        90deg,
+        #0b153000 0 calc(100% - 640px),
+        #0b153066 0 calc(100% - 610px),
+        #0b1530b3 0 calc(100% - 580px),
+        var(--background) 0
+      ),
+      url(/art/scene.png) 0 50% / cover;
+  }
+  .phone:not(.waiting:not(.over)) > .phone-art > .cub {
+    left: calc((100% - 610px) / 2) !important;
+    top: 62% !important;
+    transform: scale(1.9);
+  }
+  .phone:not(.waiting:not(.over)) > .phone-art > .host-bar {
+    inset: var(--edge) 660px auto var(--edge);
+    justify-content: flex-start;
+  }
+  .phone-art > .host-bar span {
+    margin-right: 0;
+  }
+
+  /* Setting up: mama holds an empty frame for the photos to come. */
+  .phone.host {
+    gap: 14px;
+  }
+  .host .say {
+    font-size: 27px;
+  }
+  .host .option {
+    padding: 9px 16px;
+  }
+  .host::before,
+  .host::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    image-rendering: pixelated;
+    background:
+      linear-gradient(
+        90deg,
+        #0b153000 0 calc(100% - 640px),
+        #0b153066 0 calc(100% - 610px),
+        #0b1530b3 0 calc(100% - 580px),
+        var(--background) 0
+      ),
+      url(/art/scene.png) 0 50% / cover;
+  }
+  .host::after {
+    inset: auto auto calc(50% - 290px) calc((100% - 610px) / 2 - 254px);
+    width: 508px;
+    height: 520px;
+    background: url(/art/mama.png) 0 0 / 100% 100%;
+  }
+
+  /* Faces fill the left and scroll by themselves, so the search stays put. */
+  .phone.who {
+    height: var(--page);
+  }
+  .who > .faces {
+    position: absolute;
+    inset: var(--edge) calc(var(--side) + 2 * var(--edge)) var(--edge) var(--edge);
+    overflow-y: auto;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    align-content: start;
+  }
+
+  /* Memory Lane is a wall of photos. */
+  .phone.lane {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-content: start;
+    align-items: start;
+    gap: 24px;
+    padding: var(--edge);
+  }
+  .lane > h1,
+  .lane > .say {
+    grid-column: 1 / -1;
+  }
+  .lane > .say {
+    margin-top: -12px;
+  }
+  .lane > figure {
+    margin: 0;
+    padding: 4px;
+  }
+  .lane > figure > .wood {
+    box-sizing: content-box;
+    width: calc(100% - 24px);
+  }
+  .phone.lane > .foot {
+    position: absolute;
+    inset: var(--edge) var(--edge) auto auto;
+    width: 220px;
+    margin: 0;
+    padding: 0;
+  }
+  .lane > .foot .big {
+    height: 64px;
+  }
+
+  .phone:is(.inviting, .plain) {
+    padding-inline: calc((100% - 760px) / 2);
+    text-align: center;
+  }
+  .inviting .invite {
+    flex-direction: row;
+    justify-content: center;
+    gap: 48px;
+    padding: 32px;
+  }
+  .inviting .invite .join-qr {
+    width: 340px;
+    height: 340px;
+  }
+  .inviting > .foot {
+    align-self: center;
+    width: 400px;
+  }
+
+  /* The way back is in the window's corner, unless the photo is there. */
+  .host > .leave-row > .back,
+  .phone:not(.waiting:not(.over)) > .phone-art > .leave-row {
+    position: absolute;
+    inset: var(--edge) auto auto var(--edge);
+    margin: 0;
+  }
+}

@@ -1,0 +1,555 @@
+/* Phones are laid out at the mockup's 430px width and scaled to the screen with zoom. */
+.phone {
+  zoom: calc(100vw / 430px);
+  min-height: calc(100dvh / (100vw / 430px));
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--background);
+  padding: 26px 24px calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+@media (min-width: 560px) {
+  .phone {
+    zoom: 1;
+    min-height: 100dvh;
+  }
+}
+.phone h1 {
+  font-size: 46px;
+  font-weight: 400;
+  margin: 0;
+}
+.phone .kicker {
+  color: var(--accent);
+  letter-spacing: 4px;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.phone .row {
+  display: flex;
+  gap: 14px;
+}
+.phone .row > * {
+  flex: 1;
+  min-width: 0;
+}
+.phone .spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.phone .foot {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  position: sticky;
+  bottom: 0;
+  background: var(--background);
+  padding: 8px 0 6px;
+  z-index: 2;
+}
+.phone .say {
+  font-size: 30px;
+  line-height: 1.08;
+  color: #b9d4e6;
+}
+.phone .say.red {
+  color: var(--lost);
+}
+.phone .bar {
+  flex: none;
+  height: 12px;
+}
+.phone-art {
+  position: relative;
+  margin: -26px -24px 0;
+  height: 250px;
+  overflow: hidden;
+  background: var(--background) url(/art/scene.png) 50% 78% / 1500px auto;
+  image-rendering: pixelated;
+  flex: none;
+}
+.note {
+  border: 3px solid var(--close);
+  background: #ffc8571c;
+  padding: 14px 16px;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--close);
+}
+.note div {
+  color: var(--text);
+  font-size: 29px;
+  margin-top: 4px;
+}
+.phone-art.short {
+  height: 190px;
+}
+.phone-art.tiny {
+  height: 116px;
+}
+.gone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.gone button {
+  min-height: 52px;
+  background: var(--quiet);
+  border: 3px solid;
+  font-size: 32px;
+}
+.host-bar {
+  position: absolute;
+  z-index: 1;
+  inset: 12px 12px auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 26px;
+}
+.host-bar span {
+  margin-right: auto;
+  background: #0b1530e6;
+  padding: 4px 10px;
+}
+.host-bar p {
+  flex: 1 0 100%;
+  margin: 0;
+  background: #0b1530f2;
+  padding: 8px 12px;
+  line-height: 1.05;
+}
+.host-bar button {
+  min-height: 50px;
+  padding: 4px 14px;
+  background: var(--quiet);
+  border: 3px solid var(--line);
+  font-size: 26px;
+}
+.host-bar .sure {
+  border-color: var(--lost);
+  color: var(--lost);
+}
+.host-bar button:disabled {
+  opacity: 0.4;
+}
+.big.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 40px;
+}
+/* Waiting fits one screen too: the cub and the photo give up height, so the turn count is never below the edge or under the host's buttons. */
+.waiting {
+  height: calc(100dvh / (100vw / 430px));
+}
+.offline .waiting {
+  height: calc((100dvh - 40px) / (100vw / 430px));
+}
+@media (min-width: 560px) {
+  .waiting {
+    height: 100dvh;
+  }
+  .offline .waiting {
+    height: calc(100dvh - 40px);
+  }
+}
+.waiting > * {
+  flex: none;
+}
+.waiting > .phone-art {
+  flex: 0 2 auto;
+  min-height: 110px;
+}
+.waiting > .wood {
+  flex: 0 1 auto;
+  min-height: 110px;
+}
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.boxes .part {
+  height: 64px;
+  padding: 3px 9px;
+  font-size: 19px;
+  letter-spacing: 1px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+}
+.boxes .part i {
+  font-size: 20px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.boxes .part b {
+  grid-column: 1 / 3;
+  font-size: 32px;
+  line-height: 32px;
+  margin: 0;
+}
+.boxes .part b.hint {
+  font-size: 26px;
+  line-height: 32px;
+}
+.boxes .part.solved::after {
+  width: 18px;
+  height: 20px;
+  top: auto;
+  bottom: 8px;
+}
+/* The strip takes its room from the page, so nothing starts to scroll. */
+.strip {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--close);
+  color: var(--on-accent);
+  font-size: 24px;
+}
+.offline .phone {
+  min-height: calc((100dvh - 40px) / (100vw / 430px));
+}
+@media (min-width: 560px) {
+  .offline .phone {
+    min-height: calc(100dvh - 40px);
+  }
+}
+
+/* The clock runs along the full width, over anything that slides under it. */
+.clock {
+  position: relative;
+  z-index: 21;
+  margin: -26px -24px -8px;
+  padding: 18px 24px 8px;
+  background: var(--background);
+}
+.clock .bar {
+  margin-top: 8px;
+  height: 16px;
+}
+.clock h1 {
+  white-space: nowrap;
+}
+.seconds {
+  font-size: 56px;
+  line-height: 46px;
+}
+.turn .clock .spread {
+  min-height: 46px;
+}
+/* The last 5 seconds: the whole strip turns gold, so it can be seen while looking at the keyboard. */
+.clock.ending {
+  background: var(--close);
+  color: var(--on-accent);
+  animation: hurry 1s steps(2) infinite;
+}
+.clock.ending .green {
+  color: inherit;
+}
+.clock.ending .bar {
+  background: #06281a40;
+}
+.clock.ending .bar > div {
+  background: var(--on-accent);
+}
+@keyframes hurry {
+  50% {
+    background: #ffe0a0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock.ending {
+    animation: none;
+  }
+}
+.waiting .clock {
+  margin: -8px -24px -8px;
+  padding: 8px 24px;
+}
+/* The big photo starts below the clock. */
+.phone:has(.clock) .enlarged {
+  padding-top: 100px;
+}
+.offline .phone:has(.clock) .enlarged {
+  padding-top: 145px;
+}
+.waiting:has(.enlarged) .clock {
+  position: fixed;
+  inset: 0 0 auto;
+  margin: 0;
+  padding-top: 18px;
+}
+.turn input {
+  scroll-margin-top: 130px;
+}
+
+/* Finding yourself in the photos, and what was picked. */
+.who .faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.who .back {
+  flex: 0.4;
+  font-size: 36px;
+}
+.who .none {
+  font-size: 30px;
+}
+.who .again {
+  display: block;
+  margin-top: 12px;
+  min-height: 56px;
+  background: none;
+  border: 3px solid var(--line);
+  color: var(--ice);
+  font-size: 28px;
+  padding: 8px 14px;
+}
+.who .red {
+  color: var(--lost);
+}
+.field .me {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+}
+.field .me span,
+.who-now span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.field .me em {
+  color: var(--ice);
+}
+.field .me span {
+  flex: 1;
+}
+.field .me img {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  margin-left: -14px;
+  object-fit: cover;
+}
+.who-now {
+  display: flex;
+  max-width: 190px;
+  min-height: 44px;
+  align-items: center;
+  background: none;
+  border: 3px solid var(--line);
+  color: var(--ice);
+  font-size: 26px;
+  padding: 4px 10px;
+}
+.same span {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.same button {
+  flex: 1;
+  min-height: 54px;
+  background: var(--quiet);
+  border: 3px solid var(--line);
+  color: var(--text);
+  font-size: 28px;
+}
+
+/* Everyone's points, and the way in for others. */
+.players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.players li {
+  min-width: 0;
+  padding: 3px 8px 5px;
+  background: var(--quiet);
+  border-top: 5px solid;
+}
+.players span,
+.players b {
+  display: block;
+  white-space: nowrap;
+}
+.players span {
+  font-size: 22px;
+  line-height: 22px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.players b {
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 28px;
+  color: var(--ice);
+}
+.players div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  line-height: 22px;
+}
+.players div span {
+  min-width: 0;
+}
+.players small {
+  flex: none;
+  font-size: 20px;
+}
+.players b span {
+  display: inline;
+  font-size: inherit;
+}
+.players .me {
+  outline: 2px solid var(--text);
+}
+.players .up {
+  background: #1f4a5e;
+}
+.players .away {
+  opacity: 0.5;
+}
+.invite {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: var(--quiet);
+  padding: 12px;
+  font-size: 26px;
+  line-height: 1.05;
+}
+.invite .join-qr {
+  flex: none;
+  width: 138px;
+  height: 138px;
+}
+.invite .address {
+  display: block;
+  color: var(--ice);
+  font-size: 24px;
+  margin: 2px 0;
+}
+.invite b {
+  display: block;
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 46px;
+  letter-spacing: 6px;
+}
+.inviting .invite {
+  flex-direction: column;
+  text-align: center;
+  font-size: 34px;
+  padding: 16px;
+  gap: 10px;
+}
+.inviting .invite .join-qr {
+  width: 230px;
+  height: 230px;
+}
+.inviting .address {
+  font-size: 36px;
+}
+.inviting .invite b {
+  font-size: 90px;
+  line-height: 84px;
+}
+.invite-door {
+  max-width: none;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.typed {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.typed b {
+  font-weight: 400;
+  color: var(--text);
+}
+.code-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 6px;
+  padding: 2px 8px;
+  background: #0b1530e6;
+  font-size: 22px;
+}
+.host-bar .tv-switch {
+  border-color: var(--accent);
+}
+
+/* TV mode: the buttons lie over the picture in real pixels, and go away until the screen is touched. Held upright there is room below the picture, so they stay. */
+.tv-bar {
+  position: fixed;
+  z-index: 35;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100vw - 24px);
+}
+.tv-bar .host-bar {
+  position: static;
+  justify-content: flex-start;
+  font-size: 22px;
+}
+.tv-bar .host-bar button {
+  min-height: 44px;
+  font-size: 22px;
+}
+.tv-bar .sideways {
+  display: none;
+}
+@media (orientation: landscape) {
+  .tv-bar.hidden {
+    visibility: hidden;
+  }
+}
+@media (orientation: portrait) {
+  .tv-bar {
+    bottom: 16px;
+    right: 12px;
+  }
+  .tv-bar .host-bar {
+    justify-content: center;
+  }
+  .tv-bar .sideways {
+    display: block;
+    text-align: center;
+    font-size: 26px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .tv-bar .host-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tv-bar .host-bar p {
+    max-width: 260px;
+  }
+}

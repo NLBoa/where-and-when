@@ -1,0 +1,60 @@
+/* The dock under the photo, with what the player who is up types and then how it turned out. Also the answer’s, in the same place. */
+.stage > .dock {
+  left: 510px;
+  top: 868px;
+  width: 900px;
+  height: 200px;
+  padding: 18px 26px;
+}
+.dock-row {
+  display: flex;
+  gap: 14px;
+}
+.dock-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 38px;
+  white-space: nowrap;
+}
+.dock-part {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.dock-part.fresh {
+  animation: pop 0.5s steps(5);
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.09);
+  }
+}
+.dock-result {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dots::after {
+  content: '...';
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: dots 1.2s steps(4) infinite;
+}
+@keyframes dots {
+  from {
+    width: 0;
+  }
+  to {
+    width: 3ch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-part.fresh,
+  .dots::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,26 @@
+/* The links on the first page. */
+.game-link {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+  padding: 6px 16px;
+  background: var(--quiet);
+  border-left: 6px solid var(--close);
+  color: inherit;
+  text-decoration: none;
+  font-size: 34px;
+}
+.game-link span {
+  flex: 1;
+}
+.game-link small {
+  display: block;
+  font-size: 24px;
+  color: #b9d4e6;
+}
+.game-link b {
+  font-weight: 400;
+  color: var(--close);
+}

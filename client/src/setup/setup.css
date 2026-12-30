@@ -1,0 +1,83 @@
+/* The setup page is laid out like the other pages that set something up (`.host`), with room for a form. */
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.setup p {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  color: #b9d4e6;
+}
+.setup p.red {
+  color: var(--lost);
+}
+.setup p.gold {
+  color: var(--close);
+}
+.setup p a {
+  color: var(--ice);
+}
+
+/* A form with hints can be taller than a phone, and a button that floats over them would hide what to do. */
+.setup-form .foot {
+  position: static;
+  margin-top: 0;
+}
+
+/* The permissions look like the boxes to tick in Immich. */
+.key-help {
+  display: grid;
+  gap: 10px;
+}
+.key-help ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  font-size: 26px;
+}
+.key-help li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+}
+.key-help li::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--accent);
+  background: var(--accent);
+  background-clip: content-box;
+  padding: 2px;
+}
+.key-help .extra {
+  grid-column: 1 / -1;
+}
+.key-help .extra::before {
+  background: none;
+}
+.key-help small {
+  font-size: 22px;
+  color: var(--muted);
+}
+
+@media (min-width: 860px) and (min-height: 501px) {
+  .setup-form {
+    flex: none;
+    gap: 10px;
+  }
+  .setup-form .box {
+    height: 52px;
+    font-size: 32px;
+  }
+  .setup-form .foot .big {
+    height: 64px;
+  }
+}

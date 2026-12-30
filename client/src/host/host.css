@@ -1,0 +1,8 @@
+/* The pages that set something up: a group game, a game alone, and the owner’s own photos. */
+.host .options {
+  display: grid;
+  gap: 14px;
+}
+.host .say.red {
+  color: var(--lost);
+}

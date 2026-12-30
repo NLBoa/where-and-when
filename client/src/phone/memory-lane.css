@@ -1,0 +1,79 @@
+/* The way in, from the winner screen. */
+.lane-door {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  padding: 6px 16px 6px 6px;
+  background: var(--quiet);
+  border-left: 6px solid var(--accent);
+  text-align: left;
+  font-size: 34px;
+}
+.lane-door img {
+  width: 76px;
+  height: 64px;
+  object-fit: cover;
+}
+.lane-door span {
+  flex: 1;
+}
+.lane-door small {
+  display: block;
+  font-size: 24px;
+  color: #b9d4e6;
+}
+.lane-door b {
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.lane figure {
+  margin: 0 0 14px;
+}
+.lane figcaption {
+  margin: 14px 0 10px;
+  font-size: 34px;
+  line-height: 1.05;
+}
+.lane .wood {
+  height: auto;
+}
+/* The frames' outline is a little wider than the button that slides over them. */
+.lane .foot {
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+.keep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 58px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 34px;
+  text-decoration: none;
+}
+.keep.quiet {
+  background: var(--quiet);
+  color: var(--text);
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+  background: #000;
+}
+.viewer img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  -webkit-touch-callout: default;
+}

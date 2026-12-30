@@ -1,0 +1,86 @@
+/* The names offered under a box while someone types in it (SuggestBox.tsx). */
+.suggest {
+  position: relative;
+}
+/* As in the mockup, a close box turns green while it is typed in. */
+.suggest .close .box:focus-within {
+  border-color: var(--accent);
+  border-style: solid;
+}
+/* Just under the box, over whatever is there, so nothing moves. */
+.suggest ul {
+  position: absolute;
+  z-index: 3;
+  top: 90px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #081024;
+  border: 3px solid var(--accent);
+}
+.suggest li {
+  height: 48px;
+  line-height: 48px;
+  padding: 0 14px;
+  font-size: 34px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.suggest li + li {
+  box-shadow: inset 0 2px var(--quiet);
+}
+.suggest li[aria-selected='true'],
+.suggest li:active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  .suggest li:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Your turn is exactly one screen tall. The photo gives up height when something needs a second line. */
+.turn {
+  height: calc(100dvh / (100vw / 430px));
+}
+.offline .turn {
+  height: calc((100dvh - 40px) / (100vw / 430px));
+}
+@media (min-width: 560px) {
+  .turn {
+    height: 100dvh;
+  }
+  .offline .turn {
+    height: calc(100dvh - 40px);
+  }
+}
+.turn > * {
+  flex: none;
+}
+.turn > .wood {
+  flex: 0 1 auto;
+  min-height: 120px;
+}
+.turn h1 {
+  white-space: nowrap;
+}
+.turn fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.turn.locked .field:not(.solved) {
+  opacity: 0.6;
+}
+.turn.locked input {
+  opacity: 1;
+}

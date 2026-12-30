@@ -1,0 +1,45 @@
+/* The podium at the end of a game, and the highlights next to it. */
+.block-number,
+.block-name {
+  position: absolute;
+  width: 300px;
+  margin-left: -150px;
+  text-align: center;
+}
+.block-number {
+  color: var(--background);
+}
+.block-name {
+  top: 900px;
+  font-size: 44px;
+  line-height: 0.95;
+  text-shadow: 3px 3px var(--background-deep);
+}
+.stage > .highlights {
+  left: 36px;
+  top: 640px;
+  width: 470px;
+  font-size: 36px;
+  line-height: 1.15;
+}
+.highlights .label {
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.block-name.shared {
+  font-size: 40px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+/* The podium is one picture: hide the third block, or both low ones, when nobody stands there. */
+.sprite.two-blocks {
+  clip-path: inset(0 228px 0 0);
+}
+.sprite.top-only {
+  clip-path: inset(0 228px 0 228px);
+}
+/* A few stray pixels at the top of the ripples, normally behind the blocks. */
+.sprite.no-specks {
+  clip-path: inset(60px 0 0 0);
+}

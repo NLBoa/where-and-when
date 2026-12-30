@@ -1,0 +1,51 @@
+/* END GAME in the TV’s corner, and the question it asks first. */
+.stage > .end-game {
+  position: absolute;
+  z-index: 30;
+  left: 14px;
+  bottom: 8px;
+  height: 50px;
+  padding: 0 22px;
+  background: #0b1530f0;
+  border: 3px solid var(--line);
+  color: var(--text);
+  font-size: 32px;
+}
+.stage > .end-ask {
+  z-index: 31;
+  left: 510px;
+  top: 360px;
+  width: 900px;
+  padding: 34px 44px 40px;
+  background: #0b1530;
+}
+.end-ask p {
+  font-size: 38px;
+  line-height: 1.1;
+  margin: 18px 0 30px;
+}
+.end-row {
+  display: flex;
+  gap: 24px;
+}
+.end-row button {
+  flex: 1;
+  height: 90px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 44px;
+}
+.end-row .end-yes {
+  background: var(--quiet);
+  color: var(--lost);
+  border: 3px solid var(--lost);
+}
+.end-game:focus-visible,
+.end-row button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+.end-row .end-again {
+  background: var(--quiet);
+  color: var(--text);
+}

@@ -1,0 +1,27 @@
+/* The top right corner of the guessing and answer screens is kept free for this. */
+.stage > .join-back {
+  right: 14px;
+  top: 14px;
+  width: 420px;
+  height: 225px;
+  padding: 10px 16px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 32px;
+  line-height: 1;
+  background: #0b1530;
+}
+.join-back .join-qr {
+  flex: none;
+  width: 205px;
+  height: 205px;
+  image-rendering: auto;
+}
+.join-back-say {
+  font-size: 28px;
+  margin: 8px 0 12px;
+}
+.join-back-code {
+  font-size: 64px;
+}

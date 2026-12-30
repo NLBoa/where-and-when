@@ -1,0 +1,404 @@
+/* Shared by the TV and the phones. `--k` is the size of one art pixel step in the corners. */
+.panel {
+  --k: 6px;
+  background: #0b1530f0;
+  padding: 18px 30px 20px;
+  clip-path: polygon(
+    calc(2 * var(--k)) 0,
+    calc(100% - 2 * var(--k)) 0,
+    calc(100% - 2 * var(--k)) var(--k),
+    calc(100% - var(--k)) var(--k),
+    calc(100% - var(--k)) calc(2 * var(--k)),
+    100% calc(2 * var(--k)),
+    100% calc(100% - 2 * var(--k)),
+    calc(100% - var(--k)) calc(100% - 2 * var(--k)),
+    calc(100% - var(--k)) calc(100% - var(--k)),
+    calc(100% - 2 * var(--k)) calc(100% - var(--k)),
+    calc(100% - 2 * var(--k)) 100%,
+    calc(2 * var(--k)) 100%,
+    calc(2 * var(--k)) calc(100% - var(--k)),
+    var(--k) calc(100% - var(--k)),
+    var(--k) calc(100% - 2 * var(--k)),
+    0 calc(100% - 2 * var(--k)),
+    0 calc(2 * var(--k)),
+    var(--k) calc(2 * var(--k)),
+    var(--k) var(--k),
+    calc(2 * var(--k)) var(--k)
+  );
+}
+.panel .label {
+  color: var(--accent);
+  letter-spacing: 6px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+.panel .title {
+  font-size: 50px;
+  margin-top: 6px;
+}
+
+.bar {
+  height: 14px;
+  background: var(--quiet);
+  flex: 1;
+}
+.bar > div {
+  height: 100%;
+  background: var(--ice);
+}
+.bar.ending > div {
+  background: var(--close);
+}
+
+.part {
+  flex: 1;
+  min-width: 0;
+  height: 112px;
+  border: 3px solid var(--line);
+  padding: 8px 12px;
+  font-size: 25px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+.part b {
+  display: block;
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: 0;
+  color: var(--text);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.part i {
+  font-style: normal;
+  font-size: 24px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+/* A hint must not look like an answer, so it is smaller and blue. */
+.hint {
+  animation: hint 0.6s steps(5);
+}
+.part b.hint {
+  font-size: 28px;
+  line-height: 40px;
+  color: var(--ice);
+}
+.part small {
+  font-size: 21px;
+  letter-spacing: 0;
+}
+.field-label i.hint {
+  color: var(--ice);
+}
+@keyframes hint {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}
+.part.solved {
+  position: relative;
+}
+.part.solved::after,
+.field.solved .box::after {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 27px;
+  background: var(--accent);
+  -webkit-mask: var(--lock) center / contain no-repeat;
+  mask: var(--lock) center / contain no-repeat;
+}
+.part.solved::after {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+}
+:root {
+  --lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 9' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h1v3h1v5H0V4h1V1h1zM3 1v0H2v3h4V1zM3 6v2h2V6z' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+.part.solved {
+  border-color: var(--accent);
+  background: #4fe3a126;
+}
+.part.solved i {
+  color: var(--accent);
+}
+.part.close {
+  border-color: var(--close);
+  border-style: dashed;
+  background: #ffc8571c;
+}
+.part.close i {
+  color: var(--close);
+}
+
+.cursor {
+  display: inline-block;
+  width: 4px;
+  height: 0.8em;
+  background: var(--accent);
+  margin-left: 3px;
+  vertical-align: -0.1em;
+}
+
+/* Phones. Sizes are for the mockup's 430px width and scale with the screen. */
+.big {
+  height: 82px;
+  flex: 1;
+  width: 100%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 44px;
+  box-shadow: 0 6px #258a5e;
+  margin-bottom: 8px;
+}
+.big.quiet {
+  background: var(--quiet);
+  color: var(--text);
+  box-shadow: 0 6px #131f35;
+}
+.big:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 1px #258a5e;
+}
+.big:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.field {
+  display: block;
+  font-size: 23px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.field .box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  height: 64px;
+  border: 3px solid var(--line);
+  background: #081024;
+  padding: 0 14px;
+  font-size: 38px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.field .box:focus-within {
+  border-color: var(--accent);
+}
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  white-space: nowrap;
+}
+.field-label i {
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.field input,
+.field select {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  padding: 0;
+}
+/* Just small enough for "September" next to the arrow. */
+.field select {
+  appearance: none;
+  font-size: 35px;
+  margin-right: -6px;
+}
+.field option {
+  background: var(--background);
+}
+.field input::placeholder {
+  color: #5d7690;
+}
+.field em {
+  font-style: normal;
+  font-size: 24px;
+  white-space: nowrap;
+}
+.field.solved .box {
+  border-color: var(--accent);
+  background: #4fe3a126;
+}
+.field.solved select {
+  font-size: 32px;
+  color: inherit;
+  opacity: 1;
+}
+.field.close .box {
+  border-color: var(--close);
+  border-style: dashed;
+}
+.field.close em {
+  color: var(--close);
+}
+.field.error .box {
+  border-color: var(--lost);
+}
+.field .below {
+  margin-top: 6px;
+  font-size: 24px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lost);
+}
+
+.hats {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+.hats button {
+  height: 44px;
+  border: 3px solid transparent;
+}
+.hats button[aria-checked='true'] {
+  border-color: #fff;
+}
+.hats button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.wood {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  background: var(--background-deep);
+  border: 12px solid var(--wood);
+  outline: 4px solid #5b361c;
+  overflow: hidden;
+}
+.wood img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wood .tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: #0b1530e6;
+  font-size: 24px;
+  padding: 6px 10px;
+}
+.enlarged {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  padding: 0;
+}
+.enlarged img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.face {
+  position: relative;
+  min-width: 0;
+  background: none;
+  padding: 0;
+  font-size: 28px;
+  color: var(--muted);
+}
+.face .pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 4px solid var(--line);
+  background: var(--quiet);
+  margin-bottom: 6px;
+  font-size: 64px;
+  color: var(--text);
+}
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+}
+.face.loading img {
+  opacity: 0;
+}
+/* The sample people are drawn head to toe. Immich's pictures are already cropped to the face. */
+.face img[src^='/sample/'] {
+  object-position: 50% 0;
+  transform: scale(2.3);
+  transform-origin: 50% 5%;
+}
+.face .name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.face[aria-pressed='true'] {
+  color: #fff;
+}
+.face[aria-pressed='true'] .pic {
+  border-color: var(--accent);
+}
+.face[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%2306281a' d='M2 5h1v1h1v1h1V6h1V5h1V4h1V3h1v1H8v1H7v1H6v1H5v1H4V7H3V6H2z'/%3E%3C/svg%3E");
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 3px solid var(--line);
+  padding: 14px 16px;
+  font-size: 34px;
+}
+.option small {
+  display: block;
+  margin-top: 4px;
+  font-size: 25px;
+  color: var(--muted);
+}
+.option[aria-checked='true'] {
+  border-color: var(--accent);
+  background: #4fe3a126;
+}

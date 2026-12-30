@@ -1,0 +1,32 @@
+/* The ways to play on the first page, all alike. */
+.choices {
+  display: grid;
+  gap: 12px;
+}
+.choices .game-link {
+  min-height: 84px;
+}
+.choices .game-link:hover {
+  background: var(--line);
+}
+.choices i {
+  flex: none;
+  width: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.choices img {
+  height: 48px;
+  image-rendering: pixelated;
+}
+.choices img + img {
+  margin-left: -14px;
+}
+/* The way to the setup page is not a game, so it has the colour of the main buttons. */
+.choices .set-up {
+  border-color: var(--accent);
+}
+.choices .set-up b {
+  color: var(--accent);
+}

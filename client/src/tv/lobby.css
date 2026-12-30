@@ -1,0 +1,46 @@
+/* The TV before the first photo. The code to scan (`.join-qr`) is also on the players’ own invite card and in the corner of a game. */
+.join-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  text-align: center;
+}
+.hole .join-qr {
+  width: 208px;
+  height: 208px;
+}
+/* In place of a code nobody could use. */
+.join-qr.no-code {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  font-size: 24px;
+  line-height: 1;
+  text-align: left;
+}
+.invite .join-qr.no-code {
+  font-size: 20px;
+}
+.inviting .invite .join-qr.no-code {
+  font-size: 32px;
+}
+.join-label {
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+.join-code {
+  font-size: 88px;
+}
+.join-start {
+  font-size: 46px;
+  width: 160px;
+}
+.stage > .lobby-dock {
+  left: 510px;
+  top: 920px;
+  width: 900px;
+  height: 130px;
+  text-align: center;
+}

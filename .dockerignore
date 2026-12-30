@@ -1,0 +1,13 @@
+# Only what the image is made from. Photos, keys and everything the game keeps stay out, whatever else lies in this folder.
+*
+!LICENSE
+!THIRD-PARTY.md
+!package.json
+!package-lock.json
+!vite.config.ts
+!assets
+!client
+!docker
+!server
+!shared
+!scripts/library-password.ts
